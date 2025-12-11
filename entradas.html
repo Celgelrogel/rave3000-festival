@@ -1,0 +1,378 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1"
+    />
+    <title>RAVE 3000 — Entradas</title>
+    <meta
+      name="description"
+      content="Compra de entradas y consulta el historial de pedidos de RAVE 3000."
+    />
+
+    <link
+      rel="icon"
+      type="image/jpeg"
+      href="imagenes/favicon-512.jpg"
+    />
+
+    <!-- Bootstrap -->
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+      integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH"
+      crossorigin="anonymous"
+    />
+
+    <!-- estilos -->
+    <link rel="stylesheet" href="estilos.css" />
+  </head>
+
+  <body>
+    <!-- HEADER / NAV ENTRADAS -->
+    <header class="site-header" id="top">
+      <nav class="navbar navbar-expand-md navbar-dark">
+        <div class="container">
+          <a class="navbar-brand brand" href="index.html#top">
+            <img
+              src="imagenes/logo-rave-3000-blanco.svg"
+              alt="RAVE 3000"
+              width="120"
+              height="28"
+            />
+          </a>
+
+          <button
+            class="navbar-toggler"
+            type="button"
+            data-bs-toggle="collapse"
+            data-bs-target="#navEntradas"
+            aria-controls="navEntradas"
+            aria-expanded="false"
+            aria-label="Abrir menú de navegación"
+          >
+            <span class="navbar-toggler-icon"></span>
+          </button>
+
+          <div
+            class="collapse navbar-collapse justify-content-end"
+            id="navEntradas"
+          >
+            <ul class="navbar-nav">
+              <li class="nav-item">
+                <a class="nav-link" href="#checkout">Realizá tu compra</a>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link" href="#historial">Historial</a>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link" href="index.html#top">Volver al sitio</a>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main>
+      <!-- MINI HERO ENTRADAS -->
+      <section class="section section-alt">
+        <div class="container">
+          <header class="section-header text-center text-md-start">
+            <h2>Entradas</h2>
+            <p class="section-intro">
+              Gestioná tus tickets y consultá el historial de pedidos de RAVE 3000.
+            </p>
+          </header>
+        </div>
+      </section>
+
+      <!-- REALIZÁ TU COMPRA -->
+      <section id="checkout" class="section">
+        <div class="container">
+          <header class="section-header text-center text-md-start">
+            <h2>Realizá tu compra</h2>
+            <p class="section-intro">
+              Segu&iacute; los pasos para seleccionar tus entradas, completar tus datos y finalizar el pago.
+            </p>
+          </header>
+
+          <div class="checkout-wizard">
+            
+            <!-- PASO 1: ENTRADAS -->
+            <div class="card checkout-step active" data-step="1">
+              <div class="card-body">
+                <div class="checkout-step-title">
+                  Paso 1 · Seleccioná tus entradas
+                </div>
+
+                <div class="form mt-3">
+                  <label class="form-label">
+                    <span>Tipo de entrada</span>
+                    <select class="form-control" name="tipo-entrada">
+                      <option>Etapa 1 $30.000</option>
+                      <option>Etapa 2 $35.000</option>
+                      <option>Etapa 3 $40.000</option>
+                      <option>Combo 3x2 $60.000</option>
+                      <option>Combo 5x3 $90.000</option>
+                    </select>
+                  </label>
+
+                  <label class="form-label">
+                    <span>Cantidad</span>
+                    <input
+                      type="number"
+                      class="form-control"
+                      name="cantidad"
+                      min="1"
+                      max="4"
+                      value="1"
+                    />
+                  </label>
+
+                  <button
+                    type="button"
+                    class="btn btn-main mt-3"
+                    onclick="irAlPaso(2)"
+                  >
+                    Siguiente
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <!-- PASO 2: DATOS PERSONALES -->
+            <div class="card checkout-step" data-step="2">
+              <div class="card-body">
+                <div class="checkout-step-title">
+                  Paso 2 · Datos personales
+                </div>
+
+                <div class="form mt-3">
+                  <label class="form-label">
+                    <span>Nombre</span>
+                    <input
+                      type="text"
+                      class="form-control"
+                      placeholder="Tu nombre"
+                    />
+                  </label>
+
+                  <label class="form-label">
+                    <span>Apellido</span>
+                    <input
+                      type="text"
+                      class="form-control"
+                      placeholder="Tu apellido"
+                    />
+                  </label>
+
+                  <label class="form-label">
+                    <span>Correo electrónico</span>
+                    <input
+                      type="email"
+                      class="form-control"
+                      placeholder="tucorreo@ejemplo.com"
+                    />
+                  </label>
+
+                  <label class="form-label">
+                    <span>Celular</span>
+                    <input
+                      type="tel"
+                      class="form-control"
+                      placeholder="+54 9 11 1234-5678"
+                    />
+                  </label>
+
+                  <label class="form-label">
+                    <span>DNI</span>
+                    <input
+                      type="text"
+                      class="form-control"
+                      placeholder="Tu documento"
+                    />
+                  </label>
+
+                  <button
+                    type="button"
+                    class="btn btn-main mt-3"
+                    onclick="irAlPaso(3)"
+                  >
+                    Siguiente
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <!-- PASO 3: DATOS DE PAGO -->
+            <div class="card checkout-step" data-step="3">
+              <div class="card-body">
+                <div class="checkout-step-title">
+                  Paso 3 · Datos de pago
+                </div>
+
+                <div class="form mt-3">
+                  <label class="form-label">
+                    <span>M&eacute;todo de pago</span>
+                    <select class="form-control">
+                      <option>Mercado Pago</option>
+                      <option>Cr&eacute;dito</option>
+                      <option>D&eacute;bito</option>
+                      <option>PayPal</option>
+                    </select>
+                  </label>
+
+                  <label class="form-label">
+                    <span>N&uacute;mero de tarjeta</span>
+                    <input
+                      type="text"
+                      class="form-control"
+                      placeholder="XXXX XXXX XXXX XXXX"
+                    />
+                  </label>
+
+                  <div class="row g-3">
+                    <div class="col-6">
+                      <label class="form-label">
+                        <span>Vencimiento</span>
+                        <input
+                          type="text"
+                          class="form-control"
+                          placeholder="MM/AA"
+                        />
+                      </label>
+                    </div>
+                    <div class="col-6">
+                      <label class="form-label">
+                        <span>CVV</span>
+                        <input
+                          type="password"
+                          class="form-control"
+                          placeholder="***"
+                        />
+                      </label>
+                    </div>
+                  </div>
+
+                  <button
+                    type="button"
+                    class="btn btn-main mt-3"
+                    onclick="irAlPaso(4)"
+                  >
+                    Realizar pago
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <!-- PASO 4: CONFIRMACIÓN -->
+            <div class="card checkout-step" data-step="4">
+              <div class="card-body">
+                <div class="checkout-step-title">
+                  Paso 4 · Confirmación
+                </div>
+
+                <p class="mt-3 mb-2 checkout-success-text">
+                  Tu compra ha sido realizada con éxito.
+                </p>
+                <p class="checkout-success-text mb-4">
+                  En unos minutos vas a recibir un correo con la confirmación y el QR de ingreso.
+                </p>
+
+                <a href="#historial" class="btn btn-main mb-2">
+                  Ver historial de compra
+                </a>
+
+                <a href="index.html#top" class="checkout-link-secondary">
+                  Volver al sitio
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- HISTORIAL DE PEDIDOS -->
+      <section id="historial" class="section">
+        <div class="container">
+          <header class="section-header text-center text-md-start">
+            <h2>Historial de pedidos</h2>
+            <p class="section-intro">
+              Acá abajo vas a poder ver tus compras y en qué estado se encuentran.
+            </p>
+          </header>
+
+          <div class="table-responsive">
+            <table class="table orders-table">
+              <thead>
+                <tr>
+                  <th scope="col">Fecha</th>
+                  <th scope="col">Pedido</th>
+                  <th scope="col">Detalle</th>
+                  <th scope="col">Estado</th>
+                  <th scope="col">Total</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>05/11/2025</td>
+                  <td>#R3K-1024</td>
+                  <td>2× Combo 3x2</td>
+                  <td>Enviado</td>
+                  <td>$60.000</td>
+                </tr>
+                <tr>
+                  <td>29/10/2025</td>
+                  <td>#R3K-0978</td>
+                  <td>1× Etapa 1</td>
+                  <td>Pagado</td>
+                  <td>$30.000</td>
+                </tr>
+                <tr>
+                  <td>15/10/2025</td>
+                  <td>#R3K-0891</td>
+                  <td>1× Etapa 2</td>
+                  <td>En preparación</td>
+                  <td>$35.000</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div
+        class="container footer-inner d-flex flex-column flex-md-row align-items-center justify-content-between gap-2"
+      >
+        <p class="m-0">&copy; 2025 RAVE 3000 — Entradas</p>
+        <a class="backtop" href="#top">Volver arriba</a>
+      </div>
+    </footer>
+
+    <!-- Script pequeño para avanzar pasos -->
+    <script>
+      function irAlPaso(paso) {
+        var pasos = document.querySelectorAll(".checkout-step");
+        pasos.forEach(function (step) {
+          step.classList.toggle("active", step.dataset.step === String(paso));
+        });
+
+        var section = document.getElementById("checkout");
+        if (section) {
+          section.scrollIntoView({ behavior: "smooth", block: "start" });
+        }
+      }
+    </script>
+
+    <script
+      src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"
+      integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz"
+      crossorigin="anonymous"
+    ></script>
+  </body>
+</html>
